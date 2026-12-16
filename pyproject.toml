@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hflt-metrics"
+version = "0.1.0"
+description = "High Fidelity Low Trust Evaluation for methods solving Inverse Problems. The evaluation framework defines the following metrics: PSNR_obs (with optional VAE round-trip and optimised-VAE lines), CMMD and MIRA"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "pillow",
+    "torch",
+    "transformers>=4.40",  # CLIP, for CMMD
+    "diffusers",           # autoencoder, for the optional PSNR lines
+    "mira-score",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+hflt-metrics = "hflt_metrics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
